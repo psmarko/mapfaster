@@ -161,21 +161,21 @@ for seed in seeds:
     # Evaluate Model
     with torch.inference_mode():
         test_pred, test_targ = learner.get_preds(dl=dls_test)
-        test_mapfast_accuracy = mapfast_accuracy(test_pred, *test_targ, axis=-1)
-        test_mapfast_coverage = mapfast_coverage(test_pred, *test_targ, axis=-1)
-        test_mapfast_score = mapfast_score(
+        test_mapfast_accuracy = str(mapfast_accuracy(test_pred, *test_targ, axis=-1))
+        test_mapfast_coverage = str(mapfast_coverage(test_pred, *test_targ, axis=-1))
+        test_mapfast_score = str(mapfast_score(
             test_pred, *[tt.cuda() for tt in test_targ], axis=-1
-        )
+        ))
         test_mapfast_accuracy_per_map = mapfast_accuracy_per_maptype(
             test_pred, *test_targ, vocab=dls_test.vocab[1], axis=-1
         )
-        print(f"Test MAPFASTER Accuracy: {test_mapfast_accuracy:.2f}")
+        print("Test MAPFASTER Accuracy: "  + test_mapfast_accuracy)
         wandb.log({"test/accuracy": test_mapfast_accuracy})
-        print(f"Test MAPFASTER Coverage: {test_mapfast_coverage:.2f}")
+        print("Test MAPFASTER Coverage: {test_mapfast_coverage:.2f}")
         wandb.log({"test/coverage": test_mapfast_coverage})
-        print(f"Test MAPFASTER Score: {test_mapfast_score:.2f}")
+        print("Test MAPFASTER Score: {test_mapfast_score:.2f}")
         wandb.log({"test/score": test_mapfast_score})
-        print(f"Test MAPFASTER Accuracy per MapType: {test_mapfast_accuracy_per_map}")
+        print("Test MAPFASTER Accuracy per MapType: {test_mapfast_accuracy_per_map}")
         for map_name in test_mapfast_accuracy_per_map:
             wandb.log(
                 {

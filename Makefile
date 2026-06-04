@@ -68,9 +68,15 @@ stop:
 benchmark-local:
 	WANDB_MODE=disabled poetry run python benchmark.py
 
+.PHONY: test
+test:
+	CUDA_VISIBLE_DEVICES="" WANDB_MODE=disabled poetry run python test.py
+
+
+
 .PHONY: benchmark
 benchmark:
-	poetry run benchmark.py
+	poetry run python benchmark.py
 
 # ============================== Formatting/Linting ==============================
 

@@ -8,7 +8,9 @@ import torch
 def fix_random_seed(seed, cuda=True):
     os.environ["PYTHONHASHSEED"] = str(seed)
     os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
-    random.seed(seed)
+    print("seed")
+    print(type(seed))
+    random.seed(int(seed))
     np.random.seed(seed)
     if cuda:
         torch.manual_seed(seed)
