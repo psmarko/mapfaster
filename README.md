@@ -1,21 +1,5 @@
 # MAPFASTER
 
-# Changes made by Ruthvik!
-
-When I ran this on my NVIDIA RTX 2000 ADA Generation Laptop, the program failed because the version of CUDA that it was using was outdated. 
-
-
-The Error I had to fix: 
-
-<img width="3379" height="1664" alt="image" src="https://github.com/user-attachments/assets/010d93a7-6d1f-4faf-bcda-546cad3c7435" />
-
-
-
-I edited the program to run on CUDA 12.0 and the latest version of PyTorch so it can run on modern NVIDIA GPUs. Tested on NVIDIA RTX 2000 ADA Generation (Laptop). 
-
-Training Time (new): 2.7 Minutes. 
-
-Training Time in Paper (original): 5.28 Minutes. (Although, I did run this on a much newer GPU). 
 
 
 **Paper Abstract**
@@ -39,3 +23,22 @@ First, make sure you have `git-lfs` [installed](https://github.com/git-lfs/git-l
 This repo has a `Makefile` to make your life easier.  
 You just need to have `python3.9` installed on your system to be used by `poetry`.  
 To run a benchmark you can just use `make iterations=40 benchmark-local` to run 40 different train/val/test splits with 40 different random seeds.  To include `wandb` in your benchmark, you need to fill in relevant info in the `wandb.init` function inside `benchmark.py` and run `make iterations=40 benchmark`.
+
+
+
+# Changes made by Ruthvik
+
+When I ran this on my NVIDIA RTX 2000 ADA Generation Laptop, the program failed because the version of CUDA that it was using was outdated. 
+
+
+The Error I had to fix: 
+
+<img width="3379" height="1664" alt="image" src="https://github.com/user-attachments/assets/010d93a7-6d1f-4faf-bcda-546cad3c7435" />
+
+
+
+I edited the program to run on CUDA 12.0 and the latest version of PyTorch so it can run on modern NVIDIA GPUs. Tested on NVIDIA RTX 2000 ADA Generation (Laptop). 
+
+Training Time (new): 2.7 Minutes. 
+
+Training Time in Paper (original): 5.28 Minutes. (Although, I did run this on a much newer GPU). 
