@@ -158,6 +158,27 @@ for seed in seeds:
 		lr_max=config["one_cycle.lr_max"],
 	)
 
+	# Export ONNX
+	learner.model.eval()
+
+	dummy = torch.randn(
+		1, 3, image_size[0], image_size[1],
+		device=next(learner.model.parameters()).device,
+	)
+
+	torch.onnx.export(
+		learner.model,
+		dummy,
+		f"models/{run.sweep_id}_{run.name}.onnx",
+		input_names=["image"],
+		output_names=["prediction"],
+		opset_version=17,
+		dynamic_axes={
+			"image": {0: "batch"},
+			"prediction": {0: "batch"},
+		},
+	)
+
 	# Evaluate Model
 	with torch.inference_mode():
 		# These all pass torch objects. 
